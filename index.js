@@ -15,7 +15,7 @@ dotenv.config();
 // CORS Configuration
 app.use(
   cors({
-    origin:  "https://chatfussion.netlify.app",
+    origin:  ["https://chatfussion.netlify.app", "http://localhost:3000"],
     credentials: true, // Allow credentials (cookies, authorization headers, etc.)
   })
 );

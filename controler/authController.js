@@ -6,9 +6,9 @@ const generateToken = require("../utils/generateToken");
 // SignUp
 const Signup = async (req, res) => {
   try {
-    const { name, username, password, confirmPassword, gender, profileImg } =
+    const { name, username, password, confirmPassword, gender } =
       req.body;
-
+      console.log(req.body);
     const userAlreadyExists = await userModel.findOne({ username });
 
     if (userAlreadyExists) {
@@ -32,7 +32,7 @@ const Signup = async (req, res) => {
 
     const newUser = new userModel({
       name,
-      username:username.trim().lowerCase(),
+      username:username.trim().toLowerCase(),
       password: hashedPassword,
       gender,
       profileImg: `${req.file.path}` || "",
