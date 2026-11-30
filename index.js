@@ -8,6 +8,7 @@ const userRoute = require("./Router/User.js");
 const cors = require("cors");
 const { app, server } = require("./socket/socket");
 const searchRoute =require('./Router/searchRoute.js')
+const { connectRedis } = require("./DataBase/RedisConnection.js");
 
 // const app = express();
 dotenv.config();
@@ -15,7 +16,7 @@ dotenv.config();
 // CORS Configuration
 app.use(
   cors({
-    origin:  ["https://chatfussion.netlify.app", "http://localhost:3000"],
+    origin:  ["http://localhost:3000"],
     credentials: true, // Allow credentials (cookies, authorization headers, etc.)
   })
 );
@@ -36,6 +37,7 @@ app.use('/search',searchRoute);
 const PORT=process.env.PORT || 8000;
 const startServer = async () => {
   await MongoConnect();
+  await connectRedis();
   server.listen(PORT, () => {
     console.log(`Server started at port ${PORT}`);
   });

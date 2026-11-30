@@ -9,9 +9,9 @@ const generateToken = (userId, res) => {
   // Set token in cookie
   res.cookie("jwt", token, {
     httpOnly: true,
-    secure: true, // Set to true in production
+    secure: false, // Set to true in production
     sameSite: "none", // Adjust based on your requirements
-   domain: "chatfussion-backend.onrender.com",
+  //  domain: "chatfussion-backend.onrender.com",
     maxAge: 15 * 24 * 60 * 60 * 1000,
   });
 };

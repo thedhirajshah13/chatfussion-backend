@@ -5,6 +5,7 @@ const generateToken = require("../utils/generateToken");
 
 // SignUp
 const Signup = async (req, res) => {
+  console.log("Entered Signup function");
   try {
     const { name, username, password, confirmPassword, gender } =
       req.body;
